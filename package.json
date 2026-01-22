@@ -1,0 +1,38 @@
+{
+  "name": "salesos-temporal-workers",
+  "version": "1.0.0",
+  "description": "Temporal workers for SalesOS lead distribution",
+  "main": "dist/worker.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "build:watch": "tsc -w",
+    "worker": "ts-node src/worker.ts",
+    "worker:dev": "nodemon --exec ts-node src/worker.ts",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest --watch",
+    "test:coverage": "vitest run --coverage",
+    "test:ci": "vitest run --reporter=verbose --reporter=junit --outputFile=./test-results.xml"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "@temporalio/activity": "^1.14.1",
+    "@temporalio/client": "^1.14.1",
+    "@temporalio/worker": "^1.14.1",
+    "@temporalio/workflow": "^1.14.1",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@temporalio/testing": "^1.14.1",
+    "@types/node": "^20.11.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "nodemon": "^3.0.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

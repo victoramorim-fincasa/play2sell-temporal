@@ -1,0 +1,16 @@
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand = "node dist/worker.js"
+restartPolicyType = "ON_FAILURE"
+
+[service.resources]
+cpu = 0.5
+memory = "512Mi"
+
+
+# ⭐ IMPORTANTE: Dizer ao Railway que tem porta HTTP
+[deploy.network]
+port = 8080
